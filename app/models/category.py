@@ -1,5 +1,6 @@
 from database import Base
-from pydantic import Integer, Column, String, datetime, DateTime, Float
+from sqlalchemy import Integer, Column, String, datetime, DateTime, Float
+from sqlalchemy.orm import relationship
 
 
 class Category(Base):
@@ -10,3 +11,4 @@ class Category(Base):
         String,
     )
     created_at = Column(DateTime, default=datetime.utcnow)
+    products = relationship("Product", back_populates="category")
