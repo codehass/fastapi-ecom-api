@@ -1,5 +1,6 @@
 from database import Base
-from sqlalchemy import Column, String, Integer, Float, Datetime, datetime
+from sqlalchemy import Column, String, Integer, Float, ForeignKey
+from sqlalchemy.orm import relationship
 
 
 class Product(Base):
@@ -10,3 +11,6 @@ class Product(Base):
     description = Column(String)
     price = Column(Float, nullable=False)
     stock = Column(Integer, nullable=False)
+
+    category_id = Column(Integer, ForeignKey("categories.id"))
+    category = relationship("Category", back_populates="products")
